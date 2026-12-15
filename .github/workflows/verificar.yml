@@ -1,0 +1,29 @@
+name: Verificar conexao Instagram
+
+# Só leitura: mostra o @, seguidores e o limite de publicação. Não publica nada.
+on:
+  workflow_dispatch:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Diagnostico (so dados nao secretos)
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse, urllib.error
+          T = os.environ["IG_TOKEN"].strip(); U = os.environ["IG_USER_ID"].strip()
+          def get(url):
+              sep = "&" if "?" in url else "?"
+              try:
+                  with urllib.request.urlopen(url + sep + "access_token=" + urllib.parse.quote(T), timeout=30) as r:
+                      return "OK " + json.dumps(json.load(r), ensure_ascii=False)[:300]
+              except urllib.error.HTTPError as e:
+                  return f"HTTP {e.code} " + e.read().decode("utf-8", "replace").replace(T, "***")[:300]
+          print("token presente:", bool(T), "| tamanho:", len(T))
+          print("perfil =>", get(f"https://graph.facebook.com/v25.0/{U}?fields=username,followers_count,media_count"))
+          print("limite =>", get(f"https://graph.facebook.com/v25.0/{U}/content_publishing_limit?fields=quota_usage,config"))
+          PY

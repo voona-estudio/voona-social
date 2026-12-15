@@ -1,0 +1,74 @@
+name: Agenda de posts
+
+# Publica, no dia e hora da fila.json (horário da Bahia), o post com "aprovado": true.
+# Roda a cada 15 min, das 7h às 22h45 (UTC-3). O GitHub pode atrasar alguns minutos.
+# Cada execução só publica se o post ainda não saiu (até 6 h de atraso).
+on:
+  schedule:
+    - cron: "*/15 10-23 * * *"
+    - cron: "*/15 0-1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-instagram
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escolher o post da vez
+        id: fila
+        run: python3 scripts/proximo.py
+      - uses: actions/setup-python@v5
+        if: steps.fila.outputs.post != ''
+        with:
+          python-version: "3.12"
+      - name: Preparar imagens (JPEG)
+        if: steps.fila.outputs.post != ''
+        env:
+          POST: ${{ steps.fila.outputs.post }}
+        run: |
+          pip install -q pillow requests
+          python scripts/preparar.py "posts/$POST"
+      - name: Hospedar imagens no repositório público (temporário)
+        if: steps.fila.outputs.post != ''
+        env:
+          POST: ${{ steps.fila.outputs.post }}
+        run: |
+          git config user.name "voona-publisher"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p "midia/$GITHUB_RUN_ID"
+          cp posts/$POST/out/*.jpg "midia/$GITHUB_RUN_ID/"
+          git add -f "midia/$GITHUB_RUN_ID"
+          git commit -q -m "Mídia temporária: $POST"
+          git push -q
+          echo "MIDIA_BASE=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$(git rev-parse HEAD)/midia/$GITHUB_RUN_ID" >> "$GITHUB_ENV"
+      - name: Publicar (até 2 tentativas)
+        if: steps.fila.outputs.post != ''
+        env:
+          POST: ${{ steps.fila.outputs.post }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          PUBLICAR: "true"
+        run: |
+          for i in 1 2; do
+            python scripts/publicar.py && exit 0
+            echo "tentativa $i falhou"
+            [ "$i" -lt 2 ] && sleep 120
+          done
+          exit 1
+      - name: Apagar mídia temporária e registrar publicação
+        if: ${{ always() && steps.fila.outputs.post != '' }}
+        env:
+          POST: ${{ steps.fila.outputs.post }}
+        run: |
+          git pull -q --rebase || true
+          git rm -r -q --ignore-unmatch "midia/$GITHUB_RUN_ID" || true
+          f="posts/$POST/publicacao.json"
+          if [ -f "$f" ]; then git add "$f"; fi
+          git commit -q -m "Limpeza e registro: $POST" && git push -q || true
