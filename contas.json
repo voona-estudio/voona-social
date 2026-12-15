@@ -8,7 +8,7 @@
   "atletyq": {
     "raiz": "clientes/atletyq",
     "segredo": "ATLETYQ",
-    "ativo": false,
+    "ativo": true,
     "ig_user_id": "17841480823871043"
   }
 }
