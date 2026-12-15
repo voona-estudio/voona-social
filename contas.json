@@ -1,5 +1,14 @@
 {
-  "_sobre": "Perfis publicados por este repositório. 'raiz' = pasta com fila.json, posts/ e stories/. 'segredo' = sufixo dos segredos do GitHub (IG_USER_ID_<SUFIXO> e, se houver, IG_TOKEN_<SUFIXO>; sem sufixo = IG_USER_ID e IG_TOKEN). Perfil com ativo=false não publica pela agenda.",
-  "voona.ag": {"raiz": ".", "segredo": "", "ativo": true},
-  "atletyq": {"raiz": "clientes/atletyq", "segredo": "ATLETYQ", "ativo": false}
+  "_sobre": "Perfis publicados por este repositório. 'raiz' = pasta com fila.json, posts/ e stories/. 'segredo' = sufixo dos segredos do GitHub (IG_USER_ID_<SUFIXO> e, se houver, IG_TOKEN_<SUFIXO>; sem sufixo = IG_USER_ID e IG_TOKEN). Perfil com ativo=false não publica pela agenda. 'ig_user_id' (não é segredo) é usado quando o segredo IG_USER_ID_<SUFIXO> não existe.",
+  "voona.ag": {
+    "raiz": ".",
+    "segredo": "",
+    "ativo": true
+  },
+  "atletyq": {
+    "raiz": "clientes/atletyq",
+    "segredo": "ATLETYQ",
+    "ativo": false,
+    "ig_user_id": "17841480823871043"
+  }
 }

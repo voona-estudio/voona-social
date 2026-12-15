@@ -18,11 +18,17 @@ import requests
 
 API = "https://graph.facebook.com"
 TOKEN = os.environ["IG_TOKEN"].strip()
-UID = os.environ["IG_USER_ID"].strip()
+UID = os.environ.get("IG_USER_ID", "").strip()
 POST = os.environ.get("POST", "").strip()
 PUBLICAR = os.environ.get("PUBLICAR", "false").lower() == "true"
 BASE = os.environ.get("BASE", "posts").strip()
 RAIZ = os.environ.get("RAIZ", ".").strip() or "."
+if not UID:  # perfil de cliente sem segredo próprio: usa o ig_user_id de contas.json (não é segredo)
+    for _k, _v in json.loads(Path("contas.json").read_text(encoding="utf-8")).items():
+        if not _k.startswith("_") and _v.get("raiz") == RAIZ:
+            UID = str(_v.get("ig_user_id", "")).strip()
+if not UID:
+    sys.exit("FAIL: IG_USER_ID não definido")
 
 
 def mascarar(texto):
