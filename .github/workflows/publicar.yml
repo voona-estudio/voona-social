@@ -62,7 +62,7 @@ jobs:
       - name: Publicar ou testar
         env:
           IG_TOKEN: ${{ inputs.conta == 'atletyq' && secrets.IG_TOKEN_ATLETYQ || secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ inputs.conta == 'atletyq' && secrets.IG_USER_ID_ATLETYQ || secrets.IG_USER_ID }}
+          IG_USER_ID: ${{ inputs.conta == 'voona.ag' && secrets.IG_USER_ID || secrets.IG_USER_ID_ATLETYQ }}
           PUBLICAR: ${{ inputs.publicar }}
         run: python scripts/publicar.py
       - name: Apagar mídia temporária e registrar publicação
