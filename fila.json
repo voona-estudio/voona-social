@@ -4,9 +4,9 @@
     {
       "post": "01-apresentacao",
       "data": "2026-12-14",
-      "hora": "22:15",
-      "aprovado": false,
-      "aprovado_por": ""
+      "hora": "22:00",
+      "aprovado": true,
+      "aprovado_por": "Iasmim (chat, 14/12 22:00)"
     }
   ]
 }
