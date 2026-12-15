@@ -22,8 +22,10 @@ jobs:
                   with urllib.request.urlopen(url + sep + "access_token=" + urllib.parse.quote(T), timeout=30) as r:
                       return "OK " + json.dumps(json.load(r), ensure_ascii=False)[:300]
               except urllib.error.HTTPError as e:
-                  return f"HTTP {e.code} " + e.read().decode("utf-8", "replace").replace(T, "***")[:300]
-          print("token presente:", bool(T), "| tamanho:", len(T))
+                  return f"HTTP {e.code} " + (e.read().decode("utf-8", "replace").replace(T, "***") if T else e.read().decode("utf-8", "replace"))[:300]
+          print("token presente:", bool(T), "| tamanho:", len(T), "| IG_USER_ID presente:", bool(U))
+          if not T or not U:
+              raise SystemExit("FALTA cadastrar os segredos IG_TOKEN e IG_USER_ID em Settings > Secrets and variables > Actions")
           print("perfil =>", get(f"https://graph.facebook.com/v25.0/{U}?fields=username,followers_count,media_count"))
           print("limite =>", get(f"https://graph.facebook.com/v25.0/{U}/content_publishing_limit?fields=quota_usage,config"))
           PY
