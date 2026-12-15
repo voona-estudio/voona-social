@@ -1,6 +1,6 @@
 name: Agenda de posts
 
-# Publica, no dia e hora da fila.json (horário da Bahia), o post com "aprovado": true.
+# Publica, no dia e hora da fila.json de cada perfil ativo em contas.json (horário da Bahia), o item aprovado.
 # Roda a cada 15 min, das 7h às 22h45 (UTC-3). O GitHub pode atrasar alguns minutos.
 # Cada execução só publica se o post ainda não saiu (até 6 h de atraso).
 on:
@@ -32,28 +32,35 @@ jobs:
         if: steps.fila.outputs.post != ''
         env:
           POST: ${{ steps.fila.outputs.post }}
+          RAIZ: ${{ steps.fila.outputs.raiz }}
+          BASE: ${{ steps.fila.outputs.base }}
         run: |
           pip install -q pillow requests
-          python scripts/preparar.py "posts/$POST"
+          python scripts/preparar.py "$RAIZ/$BASE/$POST"
       - name: Hospedar imagens no repositório público (temporário)
         if: steps.fila.outputs.post != ''
         env:
           POST: ${{ steps.fila.outputs.post }}
+          RAIZ: ${{ steps.fila.outputs.raiz }}
+          BASE: ${{ steps.fila.outputs.base }}
         run: |
           git config user.name "voona-publisher"
           git config user.email "actions@users.noreply.github.com"
           mkdir -p "midia/$GITHUB_RUN_ID"
-          cp posts/$POST/out/* "midia/$GITHUB_RUN_ID/"
+          cp "$RAIZ/$BASE/$POST"/out/* "midia/$GITHUB_RUN_ID/"
           git add -f "midia/$GITHUB_RUN_ID"
           git commit -q -m "Mídia temporária: $POST"
-          git push -q
+          git pull -q --rebase --autostash
+          git push -q || { sleep 5; git pull -q --rebase --autostash; git push -q; }
           echo "MIDIA_BASE=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$(git rev-parse HEAD)/midia/$GITHUB_RUN_ID" >> "$GITHUB_ENV"
       - name: Publicar (até 2 tentativas)
         if: steps.fila.outputs.post != ''
         env:
           POST: ${{ steps.fila.outputs.post }}
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          RAIZ: ${{ steps.fila.outputs.raiz }}
+          BASE: ${{ steps.fila.outputs.base }}
+          IG_TOKEN: ${{ steps.fila.outputs.segredo == 'ATLETYQ' && secrets.IG_TOKEN_ATLETYQ || secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ steps.fila.outputs.segredo == 'ATLETYQ' && secrets.IG_USER_ID_ATLETYQ || secrets.IG_USER_ID }}
           PUBLICAR: "true"
         run: |
           for i in 1 2; do
@@ -66,9 +73,11 @@ jobs:
         if: ${{ always() && steps.fila.outputs.post != '' }}
         env:
           POST: ${{ steps.fila.outputs.post }}
+          RAIZ: ${{ steps.fila.outputs.raiz }}
+          BASE: ${{ steps.fila.outputs.base }}
         run: |
-          git pull -q --rebase || true
+          git pull -q --rebase --autostash || true
           git rm -r -q --ignore-unmatch "midia/$GITHUB_RUN_ID" || true
-          f="posts/$POST/publicacao.json"
+          f="$RAIZ/$BASE/$POST/publicacao.json"
           if [ -f "$f" ]; then git add "$f"; fi
           git commit -q -m "Limpeza e registro: $POST" && git push -q || true

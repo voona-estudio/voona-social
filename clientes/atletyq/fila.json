@@ -1,0 +1,245 @@
+{
+  "_sobre": "Fila do @atletyq (cliente). Posts do feed e stories (tipo story), horário da Bahia. Só sai item com aprovado=true e aprovado_por (ok de um sócio da Atletyq: Bia ou Luan). Semana de lançamento 15 a 21/12 com 1 post por dia; depois seg/qua/sex. Perfil desligado em contas.json até a virada.",
+  "posts": [
+    {
+      "post": "01-manifesto",
+      "data": "2026-12-14",
+      "hora": "07:00",
+      "aprovado": true,
+      "aprovado_por": "Luan (chat, 14/12)",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "01-post-novo",
+      "tipo": "story",
+      "data": "2026-12-14",
+      "hora": "10:30",
+      "aprovado": true,
+      "aprovado_por": "Luan (chat, 14/12 10:25: \"aprovo pra sair agora\")",
+      "obs": "Story do Manifesto (post novo no feed). Preencha aprovado_por com o nome de quem aprovou para liberar."
+    },
+    {
+      "post": "02-lancamento",
+      "tipo": "story",
+      "data": "2026-12-14",
+      "hora": "15:50",
+      "aprovado": true,
+      "aprovado_por": "Luan (chat, 14/12 15:50: \"pode subir pra o story\", agora)",
+      "obs": "Lançamento: sequência de 5 telas (chegou, dor, caixa/esporte/diretoria, zero taxa, convite). Substitui o Comece aqui, que fica para o destaque."
+    },
+    {
+      "post": "02-dor-da-diretoria",
+      "data": "2026-12-15",
+      "hora": "12:00",
+      "aprovado": true,
+      "aprovado_por": "Luan (chat, 14/12); data trocada para 15/12 no chat de 15/12",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "04-caixa",
+      "tipo": "story",
+      "data": "2026-12-15",
+      "hora": "13:00",
+      "aprovado": true,
+      "aprovado_por": "Usuário (chat, 15/12 13:00: \"pode postar o outro story\"), publicado na hora",
+      "obs": "Caixa, combina com o post 2 (dor da diretoria), que saiu em 15/12"
+    },
+    {
+      "post": "03-como-funciona",
+      "data": "2026-12-16",
+      "hora": "12:00",
+      "aprovado": true,
+      "aprovado_por": "Luan (chat, 14/12); data trocada para 16/12 no chat de 15/12",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "05-sua-diretoria",
+      "tipo": "story",
+      "data": "2026-12-16",
+      "hora": "18:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "Cargos, combina com o post 3 (Como funciona)"
+    },
+    {
+      "post": "04-fiado",
+      "data": "2026-12-17",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "08-duvidas",
+      "tipo": "story",
+      "data": "2026-12-17",
+      "hora": "18:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "Dúvidas da diretoria"
+    },
+    {
+      "post": "20-convite-fundadoras",
+      "data": "2026-12-18",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "06-fundadoras",
+      "tipo": "story",
+      "data": "2026-12-18",
+      "hora": "18:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "Condição especial de Fundadora, adesão até 30/12; mesmo dia do post 20"
+    },
+    {
+      "post": "05-convocacao",
+      "data": "2026-12-19",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "03-esportes",
+      "tipo": "story",
+      "data": "2026-12-19",
+      "hora": "18:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "Esportes, combina com o post 5 (Convocação)"
+    },
+    {
+      "post": "06-zero-taxa",
+      "data": "2026-12-20",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "07-dor-do-esporte",
+      "data": "2026-12-21",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "07-dica",
+      "tipo": "story",
+      "data": "2026-12-21",
+      "hora": "18:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "Dica de gestão: 3 coisas antes de fechar o ano"
+    },
+    {
+      "post": "08-tesouraria",
+      "data": "2026-12-23",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "09-lesoes",
+      "data": "2026-12-25",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "10-produto-sem-lucro",
+      "data": "2026-12-28",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "11-equipamentos",
+      "data": "2026-12-30",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "12-produtos-e-eventos",
+      "data": "2027-01-01",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "13-ficha-do-atleta",
+      "data": "2027-01-04",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "14-presidencia",
+      "data": "2027-01-06",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "15-organizacao",
+      "data": "2027-01-08",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "16-passagem-de-gestao",
+      "data": "2027-01-11",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "17-implantacao-7-dias",
+      "data": "2027-01-13",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    },
+    {
+      "post": "18-origem",
+      "data": "2027-01-15",
+      "hora": "12:00",
+      "aprovado": false,
+      "aprovado_por": "",
+      "obs": "aguardando revisão da legenda",
+      "tolerancia_h": 20
+    }
+  ]
+}

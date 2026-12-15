@@ -4,8 +4,18 @@ name: Publicar post
 on:
   workflow_dispatch:
     inputs:
+      conta:
+        description: "Perfil (contas.json)"
+        type: choice
+        options: [voona.ag, atletyq]
+        default: voona.ag
+      tipo:
+        description: "Post do feed ou story"
+        type: choice
+        options: [posts, stories]
+        default: posts
       post:
-        description: "Pasta do post em posts/ (ex.: 01-apresentacao)"
+        description: "Pasta do post (ex.: 01-apresentacao)"
         required: true
       publicar:
         description: "Publicar de verdade? Sem marcar = teste, nada vai ao ar"
@@ -24,6 +34,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       POST: ${{ inputs.post }}
+      BASE: ${{ inputs.tipo }}
+      CONTA: ${{ inputs.conta }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,29 +44,32 @@ jobs:
       - name: Preparar imagens (JPEG)
         run: |
           [[ "$POST" =~ ^[0-9]{2}-[a-z0-9-]+$ ]] || { echo "nome de pasta inválido"; exit 1; }
+          RAIZ=$(python3 -c "import json,os;print(json.load(open('contas.json'))[os.environ['CONTA']]['raiz'])")
+          echo "RAIZ=$RAIZ" >> "$GITHUB_ENV"
           pip install -q pillow requests
-          python scripts/preparar.py "posts/$POST"
+          python scripts/preparar.py "$RAIZ/$BASE/$POST"
       - name: Hospedar imagens no repositório público (temporário)
         run: |
           git config user.name "voona-publisher"
           git config user.email "actions@users.noreply.github.com"
           mkdir -p "midia/$GITHUB_RUN_ID"
-          cp posts/$POST/out/* "midia/$GITHUB_RUN_ID/"
+          cp "$RAIZ/$BASE/$POST"/out/* "midia/$GITHUB_RUN_ID/"
           git add -f "midia/$GITHUB_RUN_ID"
           git commit -q -m "Mídia temporária: $POST"
-          git push -q
+          git pull -q --rebase --autostash
+          git push -q || { sleep 5; git pull -q --rebase --autostash; git push -q; }
           echo "MIDIA_BASE=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$(git rev-parse HEAD)/midia/$GITHUB_RUN_ID" >> "$GITHUB_ENV"
       - name: Publicar ou testar
         env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ inputs.conta == 'atletyq' && secrets.IG_TOKEN_ATLETYQ || secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ inputs.conta == 'atletyq' && secrets.IG_USER_ID_ATLETYQ || secrets.IG_USER_ID }}
           PUBLICAR: ${{ inputs.publicar }}
         run: python scripts/publicar.py
       - name: Apagar mídia temporária e registrar publicação
         if: ${{ always() }}
         run: |
-          git pull -q --rebase || true
+          git pull -q --rebase --autostash || true
           git rm -r -q --ignore-unmatch "midia/$GITHUB_RUN_ID" || true
-          f="posts/$POST/publicacao.json"
+          f="$RAIZ/$BASE/$POST/publicacao.json"
           if [ -f "$f" ]; then git add "$f"; fi
           git commit -q -m "Limpeza e registro: $POST" && git push -q || true

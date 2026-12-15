@@ -1,10 +1,10 @@
-"""Publica um post no Instagram @voona.ag pela API oficial da Meta.
+"""Publica um post no Instagram pela API oficial da Meta (@voona.ag e perfis de clientes em contas.json).
 
 Teste (padrão): sobe a imagem, cria o container e confere que a Meta processou. Nada vai ao ar.
 Publicação: só com PUBLICAR=true. Grava posts/<post>/publicacao.json com o id e o link, ou com o erro.
 
 Variáveis: IG_TOKEN, IG_USER_ID (segredos), POST (pasta), PUBLICAR (true/false),
-BASE (posts ou stories; padrão posts). Story: meta.json com "formato": "story", 1 imagem, sem legenda.
+BASE (posts ou stories; padrão posts), RAIZ (pasta do perfil em contas.json; padrão "."). Story: meta.json com "formato": "story", 1 imagem, sem legenda.
 """
 import json
 import os
@@ -22,6 +22,7 @@ UID = os.environ["IG_USER_ID"].strip()
 POST = os.environ.get("POST", "").strip()
 PUBLICAR = os.environ.get("PUBLICAR", "false").lower() == "true"
 BASE = os.environ.get("BASE", "posts").strip()
+RAIZ = os.environ.get("RAIZ", ".").strip() or "."
 
 
 def mascarar(texto):
@@ -78,7 +79,10 @@ def main():
         sys.exit("FAIL: BASE precisa ser posts ou stories")
     if not re.fullmatch(r"\d{2}-[a-z0-9-]+", POST):
         sys.exit("FAIL: nome de pasta inválido")
-    pasta = Path(BASE) / POST
+    raizes = {v["raiz"] for k, v in json.loads(Path("contas.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
+    if RAIZ not in raizes:
+        sys.exit("FAIL: RAIZ não está em contas.json")
+    pasta = Path(RAIZ) / BASE / POST
     meta = json.loads((pasta / "meta.json").read_text(encoding="utf-8"))
     story = meta.get("formato") == "story"
     reel = meta.get("formato") == "reel"

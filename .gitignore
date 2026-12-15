@@ -1,3 +1,5 @@
 __pycache__/
 posts/*/out/
 *.env
+clientes/*/posts/*/out/
+clientes/*/stories/*/out/

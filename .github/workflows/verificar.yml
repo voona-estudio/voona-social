@@ -12,6 +12,8 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN_ATLETYQ: ${{ secrets.IG_TOKEN_ATLETYQ }}
+          IG_USER_ID_ATLETYQ: ${{ secrets.IG_USER_ID_ATLETYQ }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.request, urllib.parse, urllib.error
@@ -28,4 +30,13 @@ jobs:
               raise SystemExit("FALTA cadastrar os segredos IG_TOKEN e IG_USER_ID em Settings > Secrets and variables > Actions")
           print("perfil =>", get(f"https://graph.facebook.com/v25.0/{U}?fields=username,followers_count,media_count"))
           print("limite =>", get(f"https://graph.facebook.com/v25.0/{U}/content_publishing_limit?fields=quota_usage,config"))
+          UA = os.environ.get("IG_USER_ID_ATLETYQ", "").strip()
+          if UA:
+              TA = os.environ.get("IG_TOKEN_ATLETYQ", "").strip()
+              if TA: T = TA
+              print("atletyq: token próprio:", bool(TA))
+              print("atletyq perfil =>", get(f"https://graph.facebook.com/v25.0/{UA}?fields=username,followers_count,media_count"))
+              print("atletyq limite =>", get(f"https://graph.facebook.com/v25.0/{UA}/content_publishing_limit?fields=quota_usage,config"))
+          else:
+              print("atletyq: segredo IG_USER_ID_ATLETYQ ainda não cadastrado")
           PY
