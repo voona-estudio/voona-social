@@ -15,8 +15,18 @@ meta = json.loads((pasta / "meta.json").read_text(encoding="utf-8"))
 story = meta.get("formato") == "story"
 out = pasta / "out"
 out.mkdir(exist_ok=True)
-for velho in out.glob("*.jpg"):
+for velho in list(out.glob("*.jpg")) + list(out.glob("*.mp4")):
     velho.unlink()
+
+if meta.get("formato") == "reel":
+    import shutil
+    shutil.copy(pasta / "video.mp4", out / "video.mp4")
+    capa = pasta / "capa.png"
+    if capa.exists():
+        with Image.open(capa) as im:
+            im.convert("RGB").save(out / "capa.jpg", "JPEG", quality=92)
+    print(f"reel: video.mp4 ({(out / 'video.mp4').stat().st_size // 1024} KB) e capa -> out/")
+    sys.exit(0)
 
 fontes = sorted(p for p in pasta.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg"))
 if not fontes:

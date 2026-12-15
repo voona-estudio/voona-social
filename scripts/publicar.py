@@ -54,15 +54,16 @@ def subir_temporario(arquivo: Path) -> str:
     ultimo = ""
     for _ in range(12):
         g = requests.get(url, headers=UA, timeout=60)
-        if g.status_code == 200 and g.content[:3] == b"\xff\xd8\xff":
+        ok = g.content[:3] == b"\xff\xd8\xff" or g.content[4:8] == b"ftyp"
+        if g.status_code == 200 and ok:
             return url
         ultimo = f"HTTP {g.status_code}"
         time.sleep(5)
-    raise RuntimeError(f"o link público não respondeu com a imagem: {ultimo}")
+    raise RuntimeError(f"o link público não respondeu com a mídia: {ultimo}")
 
 
-def esperar(container):
-    for _ in range(40):
+def esperar(container, tentativas=40):
+    for _ in range(tentativas):
         st = api("GET", container, fields="status_code,status").get("status_code")
         if st == "FINISHED":
             return
@@ -80,6 +81,7 @@ def main():
     pasta = Path(BASE) / POST
     meta = json.loads((pasta / "meta.json").read_text(encoding="utf-8"))
     story = meta.get("formato") == "story"
+    reel = meta.get("formato") == "reel"
     legenda = "" if story else (pasta / "legenda.txt").read_text(encoding="utf-8").strip()
     imagens = sorted((pasta / "out").glob("*.jpg"))
     reg = pasta / "publicacao.json"
@@ -92,7 +94,14 @@ def main():
             return
 
     # Gates
-    if story:
+    if reel:
+        if not (pasta / "out" / "video.mp4").exists():
+            sys.exit("FAIL: reel sem out/video.mp4")
+        imagens = sorted((pasta / "out").glob("capa.jpg"))
+    if reel:
+        if len(legenda) > 2200 or legenda.count("#") > 30:
+            sys.exit("FAIL: legenda fora do limite")
+    elif story:
         if not imagens or len(imagens) > 10:
             sys.exit(f"FAIL: story precisa de 1 a 10 telas, tem {len(imagens)}")
     else:
@@ -131,6 +140,28 @@ def main():
             urls.append(u)
             print(f"imagem pronta para a Meta: {img.name}")
 
+        if reel:
+            vurl = subir_temporario(pasta / "out" / "video.mp4")
+            print("vídeo pronto para a Meta")
+            params = dict(media_type="REELS", video_url=vurl, caption=legenda, share_to_feed="true")
+            if urls:
+                params["cover_url"] = urls[0]
+            container = api("POST", f"{UID}/media", **params)["id"]
+            esperar(container, tentativas=120)
+            print("Reel criado e processado pela Meta.")
+            if not PUBLICAR:
+                print("TESTE OK. Nada foi publicado.")
+                return
+            midia = api("POST", f"{UID}/media_publish", creation_id=container)["id"]
+            try:
+                info = api("GET", midia, fields="permalink,timestamp")
+            except RuntimeError:
+                info = {"timestamp": datetime.now(timezone.utc).isoformat()}
+            reg.write_text(json.dumps({"modo": "publicado", "formato": "reel", "conta": conta, "media_id": midia,
+                "permalink": info.get("permalink"), "timestamp": info.get("timestamp")},
+                ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"PUBLICADO: {info.get('permalink')}")
+            return
         if story:
             # Sequência: cada tela vira um story, na ordem. Retomada: pula telas já publicadas.
             feitas = []

@@ -43,7 +43,7 @@ jobs:
           git config user.name "voona-publisher"
           git config user.email "actions@users.noreply.github.com"
           mkdir -p "midia/$GITHUB_RUN_ID"
-          cp posts/$POST/out/*.jpg "midia/$GITHUB_RUN_ID/"
+          cp posts/$POST/out/* "midia/$GITHUB_RUN_ID/"
           git add -f "midia/$GITHUB_RUN_ID"
           git commit -q -m "Mídia temporária: $POST"
           git push -q
