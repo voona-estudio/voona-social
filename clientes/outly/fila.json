@@ -5,9 +5,9 @@
       "post": "01-manifesto",
       "data": "2026-12-16",
       "hora": "16:15",
-      "aprovado": true,
+      "aprovado": false,
       "aprovado_por": "Bia (aprovação informada por Iasmim no chat, 16/12 16:07)",
-      "obs": "Primeiro post. Publicado pelo Publicar post (manual); a agenda não repete porque há trava de duplicata."
+      "obs": "Publicado errado (imagem única) e apagado em 16/12. Substituir pelo carrossel."
     }
   ]
 }

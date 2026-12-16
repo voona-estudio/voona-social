@@ -1,8 +1,10 @@
 {
-  "modo": "publicado",
+  "modo": "apagado",
   "formato": "feed",
   "conta": "outly.academy",
   "media_id": "17994389235109534",
   "permalink": "https://www.instagram.com/p/DhBU0o4IU_V/",
-  "timestamp": "2026-12-16T19:11:59+0000"
+  "timestamp": "2026-12-16T19:11:59+0000",
+  "apagado_em": "2026-12-16T19:21:00+0000",
+  "motivo": "Subiu como imagem única; o post 1 é carrossel. Excluído pelo Instagram web (navegador da Voona)."
 }
