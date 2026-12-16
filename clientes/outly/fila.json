@@ -8,6 +8,14 @@
       "aprovado": false,
       "aprovado_por": "Bia (aprovação informada por Iasmim no chat, 16/12 16:07)",
       "obs": "Publicado errado (imagem única) e apagado em 16/12. Substituir pelo carrossel."
+    },
+    {
+      "post": "01-manifesto-carrossel",
+      "data": "2026-12-16",
+      "hora": "16:30",
+      "aprovado": true,
+      "aprovado_por": "Bia (aprovação informada por Iasmim no chat, 16/12); páginas 1 a 6 escolhidas por Iasmim no chat, 16/12 16:25",
+      "obs": "Substitui o post de imagem única apagado. Publicado pelo Publicar post (manual)."
     }
   ]
 }
