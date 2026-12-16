@@ -1,0 +1,13 @@
+{
+  "_sobre": "Fila do @outly.academy (cliente). Horário da Bahia. Só sai item com aprovado=true e aprovado_por.",
+  "posts": [
+    {
+      "post": "01-manifesto",
+      "data": "2026-12-16",
+      "hora": "16:15",
+      "aprovado": true,
+      "aprovado_por": "Bia (aprovação informada por Iasmim no chat, 16/12 16:07)",
+      "obs": "Primeiro post. Publicado pelo Publicar post (manual); a agenda não repete porque há trava de duplicata."
+    }
+  ]
+}

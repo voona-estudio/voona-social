@@ -10,5 +10,11 @@
     "segredo": "ATLETYQ",
     "ativo": true,
     "ig_user_id": "17841480823871043"
+  },
+  "outly.academy": {
+    "raiz": "clientes/outly",
+    "segredo": "OUTLY",
+    "ativo": true,
+    "ig_user_id": "17841462837833973"
   }
 }

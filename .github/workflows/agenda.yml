@@ -59,8 +59,8 @@ jobs:
           POST: ${{ steps.fila.outputs.post }}
           RAIZ: ${{ steps.fila.outputs.raiz }}
           BASE: ${{ steps.fila.outputs.base }}
-          IG_TOKEN: ${{ steps.fila.outputs.segredo == 'ATLETYQ' && secrets.IG_TOKEN_ATLETYQ || secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ steps.fila.outputs.segredo == '' && secrets.IG_USER_ID || secrets.IG_USER_ID_ATLETYQ }}
+          IG_TOKEN: ${{ steps.fila.outputs.segredo == 'ATLETYQ' && secrets.IG_TOKEN_ATLETYQ || steps.fila.outputs.segredo == 'OUTLY' && secrets.IG_TOKEN_OUTLY || secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ steps.fila.outputs.segredo == '' && secrets.IG_USER_ID || steps.fila.outputs.segredo == 'ATLETYQ' && secrets.IG_USER_ID_ATLETYQ || '' }}
           PUBLICAR: "true"
         run: |
           for i in 1 2; do

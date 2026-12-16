@@ -7,7 +7,7 @@ on:
       conta:
         description: "Perfil (contas.json)"
         type: choice
-        options: [voona.ag, atletyq]
+        options: [voona.ag, atletyq, outly.academy]
         default: voona.ag
       tipo:
         description: "Post do feed ou story"
@@ -61,8 +61,8 @@ jobs:
           echo "MIDIA_BASE=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$(git rev-parse HEAD)/midia/$GITHUB_RUN_ID" >> "$GITHUB_ENV"
       - name: Publicar ou testar
         env:
-          IG_TOKEN: ${{ inputs.conta == 'atletyq' && secrets.IG_TOKEN_ATLETYQ || secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ inputs.conta == 'voona.ag' && secrets.IG_USER_ID || secrets.IG_USER_ID_ATLETYQ }}
+          IG_TOKEN: ${{ inputs.conta == 'atletyq' && secrets.IG_TOKEN_ATLETYQ || inputs.conta == 'outly.academy' && secrets.IG_TOKEN_OUTLY || secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ inputs.conta == 'voona.ag' && secrets.IG_USER_ID || inputs.conta == 'atletyq' && secrets.IG_USER_ID_ATLETYQ || '' }}
           PUBLICAR: ${{ inputs.publicar }}
         run: python scripts/publicar.py
       - name: Apagar mídia temporária e registrar publicação
