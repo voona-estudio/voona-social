@@ -1,0 +1,28 @@
+name: Ver permissoes do token
+
+# Só leitura: lista os nomes das permissões do token (IG_TOKEN), sem mostrar o token. Não publica nada.
+on:
+  workflow_dispatch:
+
+jobs:
+  permissoes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Permissoes
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse, urllib.error
+          T = os.environ["IG_TOKEN"].strip()
+          q = urllib.parse.quote(T)
+          url = f"https://graph.facebook.com/v25.0/debug_token?input_token={q}&access_token={q}"
+          try:
+              with urllib.request.urlopen(url, timeout=30) as r: d = json.load(r).get("data", {})
+          except urllib.error.HTTPError as e:
+              raise SystemExit("HTTP %s %s" % (e.code, e.read().decode("utf-8","replace").replace(T,"***")[:300]))
+          print("app:", d.get("application"), "| tipo:", d.get("type"), "| válido:", d.get("is_valid"), "| expira:", d.get("expires_at"))
+          print("permissões:", ", ".join(sorted(d.get("scopes", []))))
+          for g in d.get("granular_scopes", []):
+              print(" -", g.get("scope"), "->", len(g.get("target_ids", []) or []), "ativo(s)")
+          PY
