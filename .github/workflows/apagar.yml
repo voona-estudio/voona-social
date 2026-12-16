@@ -1,0 +1,42 @@
+name: Apagar post
+
+# Manual: Actions > Apagar post > Run workflow. Apaga um post publicado pelo media_id (permanente).
+# Exige a permissão instagram_manage_contents no token. Confira o media_id em publicacao.json.
+on:
+  workflow_dispatch:
+    inputs:
+      conta:
+        description: "Perfil (contas.json)"
+        type: choice
+        options: [voona.ag, atletyq, outly.academy]
+      media_id:
+        description: "media_id do post (publicacao.json)"
+        required: true
+
+jobs:
+  apagar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apagar
+        env:
+          IG_TOKEN: ${{ inputs.conta == 'atletyq' && secrets.IG_TOKEN_ATLETYQ || inputs.conta == 'outly.academy' && secrets.IG_TOKEN_OUTLY || secrets.IG_TOKEN }}
+          MEDIA_ID: ${{ inputs.media_id }}
+          CONTA: ${{ inputs.conta }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.request, urllib.parse, urllib.error
+          T = os.environ["IG_TOKEN"].strip(); M = os.environ["MEDIA_ID"].strip(); C = os.environ["CONTA"]
+          if not re.fullmatch(r"\d{5,25}", M): sys.exit("FAIL: media_id inválido")
+          def req(method, url):
+              sep = "&" if "?" in url else "?"
+              r = urllib.request.Request(url + sep + "access_token=" + urllib.parse.quote(T), method=method)
+              try:
+                  with urllib.request.urlopen(r, timeout=30) as x: return json.load(x)
+              except urllib.error.HTTPError as e:
+                  sys.exit("FAIL: HTTP %s %s" % (e.code, e.read().decode("utf-8", "replace").replace(T, "***")[:400]))
+          info = req("GET", f"https://graph.facebook.com/v25.0/{M}?fields=username,permalink,timestamp")
+          print("post:", info.get("permalink"), "| conta:", info.get("username"))
+          if info.get("username") != C: sys.exit(f"FAIL: o post é de @{info.get('username')}, não de @{C}")
+          print("resultado:", req("DELETE", f"https://graph.facebook.com/v25.0/{M}"))
+          PY
