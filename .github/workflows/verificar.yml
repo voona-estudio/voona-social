@@ -8,6 +8,7 @@ jobs:
   verificar:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Diagnostico (so dados nao secretos)
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
@@ -30,7 +31,9 @@ jobs:
               raise SystemExit("FALTA cadastrar os segredos IG_TOKEN e IG_USER_ID em Settings > Secrets and variables > Actions")
           print("perfil =>", get(f"https://graph.facebook.com/v25.0/{U}?fields=username,followers_count,media_count"))
           print("limite =>", get(f"https://graph.facebook.com/v25.0/{U}/content_publishing_limit?fields=quota_usage,config"))
-          UA = os.environ.get("IG_USER_ID_ATLETYQ", "").strip()
+          UA = os.environ.get("IG_USER_ID_ATLETYQ", "").strip() or json.load(open("contas.json"))["atletyq"].get("ig_user_id", "")
+          print("contas do token (me/accounts, perfis IG ligados a páginas) =>", get("https://graph.facebook.com/v25.0/me/accounts?fields=name,instagram_business_account{username}"))
+          print("token: escopos com alvos =>", get("https://graph.facebook.com/v25.0/me/permissions"))
           if UA:
               TA = os.environ.get("IG_TOKEN_ATLETYQ", "").strip()
               if TA: T = TA
