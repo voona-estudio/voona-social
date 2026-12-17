@@ -65,9 +65,8 @@
       "post": "04-fiado",
       "data": "2026-12-17",
       "hora": "12:00",
-      "aprovado": false,
-      "aprovado_por": "",
-      "obs": "aguardando revisão da legenda",
+      "aprovado": true,
+      "aprovado_por": "Aprovado no chat em 17/12 13:48 (\"todas as publicações da atletyq dessa semana e da semana que vem estão aprovadas\")",
       "tolerancia_h": 20
     },
     {
@@ -75,17 +74,16 @@
       "tipo": "story",
       "data": "2026-12-17",
       "hora": "18:00",
-      "aprovado": false,
-      "aprovado_por": "",
+      "aprovado": true,
+      "aprovado_por": "Aprovado no chat em 17/12 13:48 (\"todas as publicações da atletyq dessa semana e da semana que vem estão aprovadas\")",
       "obs": "Dúvidas da diretoria"
     },
     {
       "post": "20-convite-fundadoras",
       "data": "2026-12-18",
       "hora": "12:00",
-      "aprovado": false,
-      "aprovado_por": "",
-      "obs": "aguardando revisão da legenda",
+      "aprovado": true,
+      "aprovado_por": "Aprovado no chat em 17/12 13:48 (\"todas as publicações da atletyq dessa semana e da semana que vem estão aprovadas\")",
       "tolerancia_h": 20
     },
     {
@@ -93,17 +91,16 @@
       "tipo": "story",
       "data": "2026-12-18",
       "hora": "18:00",
-      "aprovado": false,
-      "aprovado_por": "",
+      "aprovado": true,
+      "aprovado_por": "Aprovado no chat em 17/12 13:48 (\"todas as publicações da atletyq dessa semana e da semana que vem estão aprovadas\")",
       "obs": "Condição especial de Fundadora, adesão até 30/12; mesmo dia do post 20"
     },
     {
       "post": "05-convocacao",
       "data": "2026-12-19",
       "hora": "12:00",
-      "aprovado": false,
-      "aprovado_por": "",
-      "obs": "aguardando revisão da legenda",
+      "aprovado": true,
+      "aprovado_por": "Aprovado no chat em 17/12 13:48 (\"todas as publicações da atletyq dessa semana e da semana que vem estão aprovadas\")",
       "tolerancia_h": 20
     },
     {
@@ -111,26 +108,24 @@
       "tipo": "story",
       "data": "2026-12-19",
       "hora": "18:00",
-      "aprovado": false,
-      "aprovado_por": "",
+      "aprovado": true,
+      "aprovado_por": "Aprovado no chat em 17/12 13:48 (\"todas as publicações da atletyq dessa semana e da semana que vem estão aprovadas\")",
       "obs": "Esportes, combina com o post 5 (Convocação)"
     },
     {
       "post": "06-zero-taxa",
       "data": "2026-12-20",
       "hora": "12:00",
-      "aprovado": false,
-      "aprovado_por": "",
-      "obs": "aguardando revisão da legenda",
+      "aprovado": true,
+      "aprovado_por": "Aprovado no chat em 17/12 13:48 (\"todas as publicações da atletyq dessa semana e da semana que vem estão aprovadas\")",
       "tolerancia_h": 20
     },
     {
       "post": "07-dor-do-esporte",
       "data": "2026-12-21",
       "hora": "12:00",
-      "aprovado": false,
-      "aprovado_por": "",
-      "obs": "aguardando revisão da legenda",
+      "aprovado": true,
+      "aprovado_por": "Aprovado no chat em 17/12 13:48 (\"todas as publicações da atletyq dessa semana e da semana que vem estão aprovadas\")",
       "tolerancia_h": 20
     },
     {
@@ -138,26 +133,24 @@
       "tipo": "story",
       "data": "2026-12-21",
       "hora": "18:00",
-      "aprovado": false,
-      "aprovado_por": "",
+      "aprovado": true,
+      "aprovado_por": "Aprovado no chat em 17/12 13:48 (\"todas as publicações da atletyq dessa semana e da semana que vem estão aprovadas\")",
       "obs": "Dica de gestão: 3 coisas antes de fechar o ano"
     },
     {
       "post": "08-tesouraria",
       "data": "2026-12-23",
       "hora": "12:00",
-      "aprovado": false,
-      "aprovado_por": "",
-      "obs": "aguardando revisão da legenda",
+      "aprovado": true,
+      "aprovado_por": "Aprovado no chat em 17/12 13:48 (\"todas as publicações da atletyq dessa semana e da semana que vem estão aprovadas\")",
       "tolerancia_h": 20
     },
     {
       "post": "09-lesoes",
       "data": "2026-12-25",
       "hora": "12:00",
-      "aprovado": false,
-      "aprovado_por": "",
-      "obs": "aguardando revisão da legenda",
+      "aprovado": true,
+      "aprovado_por": "Aprovado no chat em 17/12 13:48 (\"todas as publicações da atletyq dessa semana e da semana que vem estão aprovadas\")",
       "tolerancia_h": 20
     },
     {
