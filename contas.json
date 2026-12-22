@@ -3,7 +3,7 @@
   "voona.ag": {
     "raiz": ".",
     "segredo": "",
-    "ativo": true
+    "ativo": false
   },
   "atletyq": {
     "raiz": "clientes/atletyq",
